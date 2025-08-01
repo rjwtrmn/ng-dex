@@ -26,7 +26,7 @@ module.exports = tseslint.config(
         "error",
         {
           type: "attribute",
-          prefix: "app",
+          prefix: "dex",
           style: "camelCase",
         },
       ],
@@ -34,7 +34,7 @@ module.exports = tseslint.config(
         "error",
         {
           type: "element",
-          prefix: "app",
+          prefix: "dex",
           style: "kebab-case",
         },
       ],
