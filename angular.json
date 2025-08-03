@@ -5,11 +5,7 @@
   "projects": {
     "ng-dex": {
       "projectType": "application",
-      "schematics": {
-        "@schematics/angular:component": {
-          "style": "scss"
-        }
-      },
+      "schematics": {},
       "root": "",
       "sourceRoot": "src",
       "prefix": "dex",
@@ -116,10 +112,13 @@
   },
   "schematics": {
     "@schematics/angular:component": {
-      "type": "component"
+      "type": "component",
+      "style": "scss",
+      "standalone": true
     },
     "@schematics/angular:directive": {
-      "type": "directive"
+      "type": "directive",
+      "standalone": true
     },
     "@schematics/angular:service": {
       "type": "service"
@@ -134,7 +133,8 @@
       "typeSeparator": "."
     },
     "@schematics/angular:pipe": {
-      "typeSeparator": "."
+      "typeSeparator": ".",
+      "standalone": true
     },
     "@schematics/angular:resolver": {
       "typeSeparator": "."
