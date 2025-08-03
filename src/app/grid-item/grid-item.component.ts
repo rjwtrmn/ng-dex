@@ -16,7 +16,8 @@ import { TypesComponent } from '../types/types.component';
 export class GridItemComponent {
   typeSlot1 = input.required<Type>();
   typeSlot2 = input<Type>();
-  dexNumber = input.required<number>();
+  speciesId = input.required<number>();
   name = input.required<string>();
   imgUrl = input.required<string>();
+  priorityImageLoad = input<boolean>(false);
 }

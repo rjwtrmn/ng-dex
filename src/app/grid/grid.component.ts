@@ -1,17 +1,39 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  Signal,
+} from '@angular/core';
 
+import { GridDataEntry, GridService } from '../grid.service';
 import { GridItemComponent } from '../grid-item/grid-item.component';
-import { Type } from '../type/type.const';
+import { IntersectionDirective } from '../intersection.directive';
+import { SpinnerComponent } from '../spinner/spinner.component';
 
 @Component({
   selector: 'dex-grid',
   templateUrl: './grid.component.html',
-  imports: [GridItemComponent],
+  imports: [GridItemComponent, IntersectionDirective, SpinnerComponent],
   styleUrl: './grid.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
 })
 export class GridComponent {
-  type1 = Type.GRASS;
-  type2 = Type.POISON;
+  private _gridService;
+  data: Signal<GridDataEntry[]>;
+  loading: Signal<boolean>;
+  error: Signal<boolean>;
+
+  constructor() {
+    this._gridService = inject(GridService);
+
+    this.data = this._gridService.data;
+    this.loading = this._gridService.loading;
+    this.error = this._gridService.error;
+    this._gridService.fetchData();
+  }
+
+  loadNextPage() {
+    this._gridService.fetchNext();
+  }
 }

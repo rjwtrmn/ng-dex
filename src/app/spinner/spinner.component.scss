@@ -1,0 +1,54 @@
+:host {
+  --dex-spinner-dimensions: 80px;
+  --dex-spinner-border-width: 6px;
+
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
+  min-height: var(--dex-spinner-dimensions);
+  min-width: var(--dex-spinner-dimensions);
+}
+
+.dex-spinner__spinner {
+  animation: spin 1.5s linear infinite;
+  background: linear-gradient(to bottom, rgb(254, 0, 1) 50%, white 50%);
+  border: var(--dex-spinner-border-width) solid black;
+  border-radius: 50%;
+  box-sizing: content-box;
+  height: var(--dex-spinner-dimensions);
+  position: relative;
+  width: var(--dex-spinner-dimensions);
+
+  &::before {
+    background: black;
+    content: '';
+    height: var(--dex-spinner-border-width);
+    position: absolute;
+    top: calc(var(--dex-spinner-dimensions) / 2);
+    transform: translatey(-50%);
+    width: var(--dex-spinner-dimensions);
+  }
+
+  &::after {
+    background: white;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 3px black, inset 0 0 0 5px white, inset 0 0 0 var(--dex-spinner-border-width) black;
+    content: '';
+    height: calc(var(--dex-spinner-dimensions) * .4);
+    left: calc(var(--dex-spinner-dimensions) / 2);
+    position: absolute;
+    top: calc(var(--dex-spinner-dimensions) / 2);
+    transform: translate(-50%, -50%);
+    width: calc(var(--dex-spinner-dimensions) * .4);
+  }
+}
+
+/* Spin Animation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,3 +1,21 @@
-<dex-grid-item [typeSlot1]="type1" [typeSlot2]="type2" [dexNumber]="1" [name]="'Bulbasaur'" [imgUrl]="'https://archives.bulbagarden.net/media/upload/f/fb/0001Bulbasaur.png'"></dex-grid-item>
-<dex-grid-item [typeSlot1]="type1" [typeSlot2]="type2" [dexNumber]="2" [name]="'Ivysaur'" [imgUrl]="'https://archives.bulbagarden.net/media/upload/8/81/0002Ivysaur.png'"></dex-grid-item>
-<dex-grid-item [typeSlot1]="type1" [typeSlot2]="type2" [dexNumber]="3" [name]="'Venusaur'" [imgUrl]="'https://archives.bulbagarden.net/media/upload/thumb/6/6b/0003Venusaur.png/1280px-0003Venusaur.png'"></dex-grid-item>
+<div class="dex-grid__content">
+  @for (entry of data(); track entry.id; let i = $index;) {
+    <dex-grid-item
+      [typeSlot1]="entry.pokemons[0].slot1[0].type_id"
+      [typeSlot2]="entry.pokemons[0].slot2[0]?.type_id"
+      [speciesId]="entry.id"
+      [name]="entry.pokemonspeciesnames[0].name"
+      [imgUrl]="entry.pokemons[0].pokemonsprites[0].sprites.other['official-artwork'].front_default"
+      [priorityImageLoad]="i < 10"
+    ></dex-grid-item>
+  }
+</div>
+@if (loading()) {
+  <dex-spinner></dex-spinner>
+} @else {
+  <span
+    class="dex-grid__intersection-checker"
+    dexIntersection
+    (intersecting)="loadNextPage()"
+  ></span>
+}
