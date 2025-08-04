@@ -37,6 +37,9 @@ export class GridService {
   private _nextPage = 1;
   private _totalPages: number | null = null;
   private _pages: WritableSignal<Record<number, GridDataEntry[]>> = signal({});
+  private _loading = signal(false);
+  private _error = signal(false);
+
   data: Signal<GridDataEntry[]> = computed(() => {
     const data = [];
     const pages = this._pages();
@@ -47,8 +50,8 @@ export class GridService {
     }
     return data;
   });
-  loading = signal(false);
-  error = signal(false);
+  loading = this._loading.asReadonly();
+  error = this._error.asReadonly();
 
   constructor() {
     this.apollo = inject(Apollo);
@@ -57,8 +60,8 @@ export class GridService {
   fetchData(page = 1) {
     const limit = GridService.PAGE_SIZE;
     const offset = GridService.PAGE_SIZE * (page - 1);
-    this.loading.set(true);
-    this.error.set(false);
+    this._loading.set(true);
+    this._error.set(false);
     this.apollo
       .query<{
         pokemonspecies: GridDataEntry[];
@@ -109,6 +112,7 @@ export class GridService {
       })
       .subscribe({
         next: result => {
+          this._loading.set(false);
           if (result.data) {
             this._pages.set({
               ...this._pages(),
@@ -122,10 +126,8 @@ export class GridService {
           }
         },
         error: () => {
-          this.error.set(true);
-        },
-        complete: () => {
-          this.loading.set(false);
+          this._loading.set(false);
+          this._error.set(true);
         },
       });
   }

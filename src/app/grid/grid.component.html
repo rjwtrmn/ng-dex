@@ -6,13 +6,16 @@
       [speciesId]="entry.id"
       [name]="entry.pokemonspeciesnames[0].name"
       [imgUrl]="entry.pokemons[0].pokemonsprites[0].sprites.other['official-artwork'].front_default"
-      [priorityImageLoad]="i < 10"
+      [priorityImageLoad]="i < 5"
       [colour]="entry.pokemon_color_id"
     ></dex-grid-item>
   }
 </div>
 @if (loading()) {
-  <dex-spinner></dex-spinner>
+  <dex-spinner class="dex-grid__spinner"></dex-spinner>
+} @else if (error()) {
+  <span>Something went wrong!</span>
+  <button (click)="loadNextPage()">Retry?</button>
 } @else {
   <span
     class="dex-grid__intersection-checker"
