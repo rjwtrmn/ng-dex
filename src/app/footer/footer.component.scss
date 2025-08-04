@@ -1,0 +1,18 @@
+:host {
+  background-color: lightgrey;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  white-space: preserve;
+
+  > * {
+    flex-grow: 1;
+    max-width: var(--dex-max-content-width);
+  }
+}
+
+.dex-footer__back-to-top-button {
+  position: fixed;
+  bottom: 50px;
+  right: 50px;
+}

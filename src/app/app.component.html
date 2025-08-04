@@ -1,13 +1,5 @@
-<nav class="dex-nav" [ngClass]="headerClasses()">
-  <a class="dex-nav__skip" href="#content">Skip to content</a>
-  <ul>
-    <li>Home</li>
-  </ul>
-</nav>
+<dex-nav></dex-nav>
 <main class="dex-main" id="content">
   <dex-grid></dex-grid>
-  <button class="dex-main__back-to-top-button" (click)="backToTop()" aria-label="Scroll back to top">Back to top</button>
 </main>
-<footer class="dex-footer">
-  Thanks to <a href="https://pokeapi.co/">PokeAPI</a>
-</footer>
+<dex-footer></dex-footer>

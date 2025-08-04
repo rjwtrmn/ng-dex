@@ -1,0 +1,38 @@
+:host {
+  align-items: center;
+  background-color: lightpink;
+  display: flex;
+  height: var(--dex-nav-height);
+  justify-content: center;
+
+  &.dex-nav--sticky {
+    animation: slide-down .15s forwards;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    transform: translateY(-100%);
+  }
+
+  > * {
+    flex-grow: 1;
+    max-width: var(--dex-max-content-width);
+  }
+}
+
+.dex-nav__nav__skip {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+@keyframes slide-down {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(0%); }
+}
