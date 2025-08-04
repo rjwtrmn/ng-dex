@@ -1,9 +1,48 @@
+@use "sass:map";
+@use '../style-tokens' as tokens;
+
 :host {
   align-items: center;
-  background: powderblue;
   display: inline-flex;
   flex-direction: column;
   gap: 5px;
   justify-content: center;
   padding: 10px;
+  position: relative;
+
+  @each $name, $colour in tokens.$colour-colours--rgb {
+    --dex-grid-item-background-colour--#{$name}: #{$colour};
+  }
+
+  &.dex-grid-item {
+    --dex-grid-item-background-colour: (255, 255, 255);
+    --dex-grid-item-background-colour-seventy-five: rgba(var(--dex-grid-item-background-colour), 0.75);
+    --dex-grid-item-background-colour-fifty: rgba(var(--dex-grid-item-background-colour), 0.5);
+    --dex-grid-item-background-colour-twenty: rgba(var(--dex-grid-item-background-colour), 0.25);
+
+    &::before {
+      aspect-ratio: 1;
+      background: radial-gradient(
+          circle at center,
+          var(--dex-grid-item-background-colour-seventy-five),
+          var(--dex-grid-item-background-colour-seventy-five) 55%,
+          var(--dex-grid-item-background-colour-fifty) 55%,
+          var(--dex-grid-item-background-colour-fifty) 65%,
+          var(--dex-grid-item-background-colour-twenty) 65%,
+          var(--dex-grid-item-background-colour-twenty) 100%
+      );
+      border-radius: 50%;
+      content: '';
+      height: 100%;
+      opacity: 50%;
+      position: absolute;
+      z-index: -1;
+    }
+
+    @each $name in map.keys(tokens.$colour-colours) {
+      &--colour-#{$name} {
+        --dex-grid-item-background-colour: var(--dex-grid-item-background-colour--#{$name})
+      }
+    }
+  }
 }

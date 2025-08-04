@@ -1,8 +1,14 @@
 import { NgOptimizedImage, TitleCasePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  HostBinding,
+  input,
+} from '@angular/core';
 
 import { DexNumberPipe } from '../dex-number.pipe';
-import { Type } from '../type/type.const';
+import { Colour, getColourLabel } from '../model/colour.const';
+import { Type } from '../model/type.const';
 import { TypesComponent } from '../types/types.component';
 
 @Component({
@@ -20,4 +26,10 @@ export class GridItemComponent {
   name = input.required<string>();
   imgUrl = input.required<string>();
   priorityImageLoad = input<boolean>(false);
+  colour = input.required<Colour>();
+
+  @HostBinding('class')
+  get class() {
+    return `dex-grid-item dex-grid-item--colour-${getColourLabel(this.colour())}`;
+  }
 }

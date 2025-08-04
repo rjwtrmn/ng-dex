@@ -17,4 +17,31 @@ $type-colours: (
   bug: #91a119,
   ghost: #704170,
   steel: #60a1b8,
+  flying: #81b9ef,
+);
+
+$colour-colours: (
+  'black': #585858,
+  'blue': #3088f0,
+  'brown': #b07030,
+  'gray': #a0a0a0,
+  'green': #40b868,
+  'pink': #f890c8,
+  'purple': #a868c0,
+  'red': #f05868,
+  'white': #f0f0f0,
+  'yellow': #f0d048,
+);
+
+$colour-colours--rgb: (
+  'black': (88, 88, 88),
+  'blue': (48, 136, 240),
+  'brown': (176, 112, 48),
+  'gray': (160, 160, 160),
+  'green': (64, 184, 104),
+  'pink': (248, 144, 200),
+  'purple': (168, 104, 192),
+  'red': (240, 88, 104),
+  'white': (200, 200, 200),
+  'yellow': (240, 208, 72),
 );

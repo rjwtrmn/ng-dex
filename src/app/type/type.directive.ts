@@ -7,7 +7,7 @@ import {
   Renderer2,
 } from '@angular/core';
 
-import { getTypeLabel, Type } from './type.const';
+import { getTypeLabel, Type } from '../model/type.const';
 
 @Directive({
   selector: '[dexType]',

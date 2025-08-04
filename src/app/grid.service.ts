@@ -11,6 +11,7 @@ import { Apollo } from 'apollo-angular';
 
 export interface GridDataEntry {
   id: number;
+  pokemon_color_id: number;
   pokemonspeciesnames: { name: string }[];
   pokemons: {
     slot1: {
@@ -97,6 +98,7 @@ export class GridService {
                   sprites
                 }
               }
+              pokemon_color_id
             }
           }
         `,

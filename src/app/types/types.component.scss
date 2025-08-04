@@ -6,15 +6,15 @@
   gap: 5px;
 
   @each $type, $colour in tokens.$type-colours {
-    --type-background-colour--#{$type}: #{$colour};
+    --dex-types-background-colour--#{$type}: #{$colour};
   }
 }
 
 .dex-type {
-  --type-background-colour: var(--type-background-colour--unknown);
+  --dex-types-background-colour: var(--type-background-colour--unknown);
   --type-colour: #ffffff;
 
-  background-color: var(--type-background-colour);
+  background-color: var(--dex-types-background-colour);
   border-radius: 100px;
   color: var(--type-colour);
   display: inline-flex;
@@ -22,7 +22,7 @@
 
   @each $type in map.keys(tokens.$type-colours) {
     &--#{$type} {
-      --type-background-colour: var(--type-background-colour--#{$type})
+      --dex-types-background-colour: var(--dex-types-background-colour--#{$type})
     }
   }
 }

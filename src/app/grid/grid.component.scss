@@ -6,7 +6,7 @@
 
 .dex-grid__content {
   display: grid;
-  gap: 10px;
+  gap: 15px;
   grid-template-columns: repeat(1, minmax(0, 1fr));
 
   @media (width >= 640px) {

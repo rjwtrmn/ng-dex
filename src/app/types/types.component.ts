@@ -1,7 +1,7 @@
 import { UpperCasePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
-import { Type } from '../type/type.const';
+import { Type } from '../model/type.const';
 import { TypeDirective } from '../type/type.directive';
 import { TypePipe } from '../type/type.pipe';
 
