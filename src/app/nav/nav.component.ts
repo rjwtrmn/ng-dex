@@ -1,10 +1,11 @@
+import { NgOptimizedImage } from '@angular/common';
 import { Component, HostBinding, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { fromEvent, switchMap, throttleTime } from 'rxjs';
 
 @Component({
   selector: 'dex-nav',
-  imports: [],
+  imports: [NgOptimizedImage],
   templateUrl: './nav.component.html',
   styleUrl: './nav.component.scss',
   providers: [{ provide: Window, useValue: window }],
@@ -28,21 +29,34 @@ export class NavComponent {
       takeUntilDestroyed()
     );
 
-    scrollEventObserver.subscribe(() => {
+    const hasScrolledDown = () => {
       const { pageYOffset } = this._window;
-      if (pageYOffset > scrollTop || pageYOffset === 0) {
+      return pageYOffset > scrollTop;
+    };
+
+    const hasScrolledUp = () => {
+      const { pageYOffset } = this._window;
+      return pageYOffset < scrollTop;
+    };
+
+    const atTop = () => {
+      const { pageYOffset } = this._window;
+      return pageYOffset === 0;
+    };
+
+    scrollEventObserver.subscribe(() => {
+      if (hasScrolledDown() || atTop()) {
         this.stickyClass = false;
-      } else if (pageYOffset < scrollTop) {
+      } else if (hasScrolledUp()) {
         this.stickyClass = true;
       }
     });
 
     scrollEndEventObserver.subscribe(() => {
-      const { pageYOffset } = this._window;
-      if (pageYOffset === 0) {
+      if (atTop()) {
         this.stickyClass = false;
       }
-      scrollTop = pageYOffset;
+      scrollTop = this._window.pageYOffset;
     });
   }
 }
