@@ -5,6 +5,7 @@ import {
   HostBinding,
   input,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { DexNumberPipe } from '../dex-number.pipe';
 import { Colour, getColourLabel } from '../model/colour.const';
@@ -17,7 +18,13 @@ import { TypesComponent } from '../types/types.component';
   styleUrl: './grid-item.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [TypesComponent, DexNumberPipe, TitleCasePipe, NgOptimizedImage],
+  imports: [
+    TypesComponent,
+    DexNumberPipe,
+    TitleCasePipe,
+    NgOptimizedImage,
+    RouterLink,
+  ],
 })
 export class GridItemComponent {
   typeSlot1 = input.required<Type>();
