@@ -1,0 +1,13 @@
+:host {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  flex-shrink: 0;
+  padding-block: var(--dex-main-block-margin);
+  scroll-margin-block-start: var(--dex-nav-height);
+
+  > * {
+    width: min(var(--dex-max-content-width), calc(100% - (2 * var(--dex-content-inline-margin))));
+  }
+}

@@ -1,11 +1,11 @@
 :host {
   --dex-nav-height: 40px;
   --dex-max-content-width: 1600px;
-  --dex-content-margin-xs: 20px;
-  --dex-content-margin-m: 40px;
-  --dex-content-margin-l: 80px;
-  --dex-content-margin: var(--dex-content-margin-xs);
-  --dex-grid-margin: var(--dex-content-margin-xs);
+  --dex-content-inline-margin-xs: 20px;
+  --dex-content-inline-margin-m: 40px;
+  --dex-content-inline-margin-l: 80px;
+  --dex-content-inline-margin: var(--dex-content-inline-margin-xs);
+  --dex-main-block-margin: var(--dex-content-inline-margin-xs);
 
   display: flex;
   flex-direction: column;
@@ -13,29 +13,18 @@
   position: relative;
 
   @media (width >= 980px) {
-    --dex-content-margin: var(--dex-content-margin-m);
-    --dex-grid-margin: var(--dex-content-margin-m);
+    --dex-content-inline-margin: var(--dex-content-inline-margin-m);
+    --dex-main-block-margin: var(--dex-content-inline-margin-m);
   }
 
   @media (width >= 1280px) {
-    --dex-content-margin: var(--dex-content-margin-l);
-    --dex-grid-margin: 50px;
-  }
-
-  dex-grid {
-    margin-block: var(--dex-grid-margin);
+    --dex-content-inline-margin: var(--dex-content-inline-margin-l);
+    --dex-main-block-margin: 50px;
   }
 }
 
 .dex-main {
-  align-items: center;
   display: flex;
-  flex-direction: column;
   flex-grow: 1;
   flex-shrink: 0;
-  scroll-margin-block-start: var(--dex-nav-height);
-
-  > * {
-    width: min(var(--dex-max-content-width), calc(100% - (2 * var(--dex-content-margin))));
-  }
 }
