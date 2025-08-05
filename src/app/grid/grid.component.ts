@@ -3,7 +3,11 @@ import {
   Component,
   inject,
   Signal,
+  signal,
+  ViewChild,
 } from '@angular/core';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { filter, fromEvent, switchMap } from 'rxjs';
 
 import { GridDataEntry, GridService } from '../grid.service';
 import { GridItemComponent } from '../grid-item/grid-item.component';
@@ -19,18 +23,44 @@ import { SpinnerComponent } from '../spinner/spinner.component';
   standalone: true,
 })
 export class GridComponent {
-  private _gridService;
+  private _gridService = inject(GridService);
+
   data: Signal<GridDataEntry[]>;
-  loading: Signal<boolean>;
+  loading = signal(false);
   error: Signal<boolean>;
+  hidingSpinner = signal(false);
+
+  @ViewChild(SpinnerComponent)
+  spinner?: SpinnerComponent;
 
   constructor() {
-    this._gridService = inject(GridService);
-
     this.data = this._gridService.data;
-    this.loading = this._gridService.loading;
     this.error = this._gridService.error;
     this._gridService.fetchData();
+
+    const loading$ = toObservable(this._gridService.loading).pipe(
+      takeUntilDestroyed()
+    );
+    const transitionEnd$ = loading$.pipe(
+      filter(loading => !loading),
+      switchMap(() =>
+        fromEvent(this.spinner?.elementRef?.nativeElement, 'transitionend')
+      ),
+      takeUntilDestroyed()
+    );
+
+    loading$.subscribe(loading => {
+      if (!loading) {
+        this.hidingSpinner.set(true);
+      } else {
+        this.loading.set(loading);
+      }
+    });
+
+    transitionEnd$.subscribe(() => {
+      this.loading.set(false);
+      this.hidingSpinner.set(false);
+    });
   }
 
   loadNextPage() {

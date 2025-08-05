@@ -2,17 +2,24 @@
   background-color: lightgrey;
   display: flex;
   justify-content: center;
-  padding: 20px;
   white-space: preserve;
 
   > * {
     flex-grow: 1;
     max-width: var(--dex-max-content-width);
+    margin-inline: var(--dex-content-margin);
   }
 }
 
+.dex-footer__footer {
+  padding-block: 20px;
+}
+
 .dex-footer__back-to-top-button {
-  position: fixed;
   bottom: 50px;
-  right: 50px;
+  position: fixed;
+
+  @media (width >= 1280px) {
+    right: 0;
+  }
 }

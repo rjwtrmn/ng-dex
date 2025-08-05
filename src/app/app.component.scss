@@ -1,15 +1,29 @@
 :host {
   --dex-nav-height: 40px;
   --dex-max-content-width: 1600px;
+  --dex-content-margin-xs: 20px;
+  --dex-content-margin-m: 40px;
+  --dex-content-margin-l: 80px;
+  --dex-content-margin: var(--dex-content-margin-xs);
+  --dex-grid-margin: var(--dex-content-margin-xs);
 
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
   position: relative;
 
+  @media (width >= 980px) {
+    --dex-content-margin: var(--dex-content-margin-m);
+    --dex-grid-margin: var(--dex-content-margin-m);
+  }
+
+  @media (width >= 1280px) {
+    --dex-content-margin: var(--dex-content-margin-l);
+    --dex-grid-margin: 50px;
+  }
+
   dex-grid {
-    margin-block: 50px;
-    width: 100%;
+    margin-block: var(--dex-grid-margin);
   }
 }
 
@@ -22,6 +36,6 @@
   scroll-margin-block-start: var(--dex-nav-height);
 
   > * {
-    max-width: var(--dex-max-content-width);
+    width: min(var(--dex-max-content-width), calc(100% - (2 * var(--dex-content-margin))));
   }
 }

@@ -18,6 +18,10 @@
   }
 
   @media (width >= 1280px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  @media (width >= 1600px) {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
@@ -27,8 +31,19 @@
   width: 100%;
 }
 
-dex-spinner {
+.dex-grid__spinner {
   flex-grow: 1;
   margin-block-start: 50px;
+  opacity: 1;
+  transition: opacity .3s ease-in;
   width: 100%;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  &--hiding {
+    opacity: 0;
+    transition: opacity .3s ease-out;
+  }
 }
