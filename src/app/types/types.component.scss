@@ -4,14 +4,10 @@
 :host {
   display: inline-flex;
   gap: 5px;
-
-  @each $type, $colour in tokens.$type-colours {
-    --dex-types-background-colour--#{$type}: #{$colour};
-  }
 }
 
 .dex-type {
-  --dex-types-background-colour: var(--type-background-colour--unknown);
+  --dex-types-background-colour: var(--dex-type-colour--unknown);
   --type-colour: #ffffff;
 
   background-color: var(--dex-types-background-colour);
@@ -22,7 +18,7 @@
 
   @each $type in map.keys(tokens.$type-colours) {
     &--#{$type} {
-      --dex-types-background-colour: var(--dex-types-background-colour--#{$type})
+      --dex-types-background-colour: var(--dex-type-colour--#{$type})
     }
   }
 }

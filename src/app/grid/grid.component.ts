@@ -7,7 +7,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
-import { filter, fromEvent, switchMap } from 'rxjs';
+import { delay, filter } from 'rxjs';
 
 import { GridDataEntry, GridService } from '../grid.service';
 import { GridItemComponent } from '../grid-item/grid-item.component';
@@ -23,6 +23,7 @@ import { SpinnerComponent } from '../spinner/spinner.component';
   standalone: true,
 })
 export class GridComponent {
+  private static _FADE_OUT_ANIMATION_DURATION = 300;
   private _gridService = inject(GridService);
 
   data: Signal<GridDataEntry[]>;
@@ -43,9 +44,7 @@ export class GridComponent {
     );
     const transitionEnd$ = loading$.pipe(
       filter(loading => !loading),
-      switchMap(() =>
-        fromEvent(this.spinner?.elementRef?.nativeElement, 'transitionend')
-      ),
+      delay(GridComponent._FADE_OUT_ANIMATION_DURATION),
       takeUntilDestroyed()
     );
 

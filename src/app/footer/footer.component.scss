@@ -1,7 +1,8 @@
 :host {
-  background-color: lightgrey;
+  background-color: var(--dex-footer-colour);
   display: flex;
   justify-content: center;
+  transition: background-color var(--dex-transition-animation);
   white-space: preserve;
 
   > * {

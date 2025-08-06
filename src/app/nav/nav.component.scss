@@ -1,9 +1,10 @@
 :host {
   align-items: center;
-  background-color: lightpink;
+  background-color: var(--dex-nav-colour);
   display: flex;
   height: var(--dex-nav-height);
   justify-content: center;
+  transition: background-color var(--dex-transition-animation);
 
   &.dex-nav--sticky {
     animation: slide-down .15s forwards;
@@ -22,16 +23,27 @@
   }
 }
 
-.dex-nav__nav__skip {
-  border: 0;
-  clip: rect(0, 0, 0, 0);
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  padding: 0;
-  position: absolute;
-  white-space: nowrap;
-  width: 1px;
+.dex-nav__content {
+  display: flex;
+  justify-content: space-between;
+
+  &__nav__skip {
+    border: 0;
+    clip: rect(0, 0, 0, 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+
+  &__switch {
+    align-items: center;
+    display: inline-flex;
+    gap: 10px;
+  }
 }
 
 @keyframes slide-down {

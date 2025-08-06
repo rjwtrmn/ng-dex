@@ -35,7 +35,7 @@
   flex-grow: 1;
   margin-block-start: 50px;
   opacity: 1;
-  transition: opacity .3s ease-in;
+  transition: opacity var(--dex-transition-animation);
   width: 100%;
 
   @starting-style {
@@ -44,6 +44,6 @@
 
   &--hiding {
     opacity: 0;
-    transition: opacity .3s ease-out;
+    transition: opacity var(--dex-transition-animation);
   }
 }

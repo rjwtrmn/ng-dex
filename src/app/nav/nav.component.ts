@@ -1,24 +1,35 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component, HostBinding, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  HostBinding,
+  inject,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { fromEvent, switchMap, throttleTime } from 'rxjs';
 
+import { ColourSchemeService } from '../colour-scheme.service';
+import { SwitchComponent } from '../switch/switch.component';
+import { WINDOW } from '../window.token';
+
 @Component({
   selector: 'dex-nav',
-  imports: [NgOptimizedImage],
+  imports: [NgOptimizedImage, SwitchComponent],
   templateUrl: './nav.component.html',
   styleUrl: './nav.component.scss',
-  providers: [{ provide: Window, useValue: window }],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
 })
 export class NavComponent {
-  private readonly _window: Window;
+  private readonly _window = inject(WINDOW);
+  private readonly _colourSchemeService = inject(ColourSchemeService);
+
+  isDarkModeOn = this._colourSchemeService.isDarkModeOn;
 
   @HostBinding('class.dex-nav--sticky')
   stickyClass = false;
 
   constructor() {
-    this._window = inject(Window);
-
     let scrollTop = 0;
     const scrollEventObserver = fromEvent(this._window, 'scroll').pipe(
       throttleTime(300),
@@ -58,5 +69,9 @@ export class NavComponent {
       }
       scrollTop = this._window.pageYOffset;
     });
+  }
+
+  onDarkModeChange(isDarkModeOn: boolean) {
+    this._colourSchemeService.onDarkModeChange(isDarkModeOn);
   }
 }

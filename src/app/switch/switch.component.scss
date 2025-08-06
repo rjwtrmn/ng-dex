@@ -1,0 +1,41 @@
+:host {
+  .dex-switch__input {
+    align-items: center;
+    background: transparent;
+    border-radius: 1rem;
+    border: 2px solid var(--dex-border-colour);
+    display: flex;
+    height: 1rem;
+    position: relative;
+    transition: background-color var(--dex-transition-animation), border var(--dex-transition-animation);
+    width: 2rem;
+
+    &:before {
+      aspect-ratio: 1;
+      background: var(--dex-border-colour);
+      border-radius: 100%;
+      content: '';
+      position: absolute;
+      right: 2px;
+      transition: background-color var(--dex-transition-animation), border var(--dex-transition-animation);
+      width: .6rem;
+    }
+
+    &:checked {
+      background: var(--dex-positive-colour);
+      border-color: var(--dex-positive-colour);
+
+      &:before {
+        left: 2px;
+      }
+    }
+
+    &:disabled {
+      opacity: .5;
+    }
+
+    &:not(:disabled) {
+      cursor: pointer;
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import { GridComponent } from '../grid/grid.component';
 
@@ -7,5 +7,7 @@ import { GridComponent } from '../grid/grid.component';
   imports: [GridComponent],
   templateUrl: './grid-page.component.html',
   styleUrl: './grid-page.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
 })
 export class GridPageComponent {}

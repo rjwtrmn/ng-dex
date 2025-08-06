@@ -11,11 +11,8 @@
   padding: 10px;
   position: relative;
 
-  @each $name, $colour in tokens.$colour-colours--rgb {
-    --dex-grid-item-background-colour--#{$name}: #{$colour};
-  }
-
   &.dex-grid-item {
+    --dex-grid-item-focus-colour: var(--dex-text-colour);
     --dex-grid-item-background-colour: (255, 255, 255);
     --dex-grid-item-background-colour-seventy-five: rgba(var(--dex-grid-item-background-colour), 0.75);
     --dex-grid-item-background-colour-fifty: rgba(var(--dex-grid-item-background-colour), 0.5);
@@ -41,9 +38,9 @@
       z-index: -1;
     }
 
-    @each $name in map.keys(tokens.$colour-colours) {
+    @each $name in map.keys(tokens.$pokemon-colours-rgb) {
       &--colour-#{$name} {
-        --dex-grid-item-background-colour: var(--dex-grid-item-background-colour--#{$name})
+        --dex-grid-item-background-colour: var(--dex-pokemon-colour-rgb--#{$name})
       }
     }
 
@@ -66,7 +63,7 @@
     }
 
     &:focus-within::before {
-      outline: #000000 thick dotted;
+      outline: var(--dex-grid-item-focus-colour) thick dotted;
     }
   }
 }
