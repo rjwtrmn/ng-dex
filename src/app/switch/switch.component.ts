@@ -30,7 +30,8 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
   standalone: true,
 })
 export class SwitchComponent implements ControlValueAccessor {
-  ariaLabel = input(null, { alias: 'aria-label' });
+  // @ts-expect-error: Issue with Angular signal null handling
+  ariaLabel: InputSignal<string | null> = input(null, { alias: 'aria-label' });
   // @ts-expect-error: Issue with Angular signal null handling
   ariaLabelledby: InputSignal<string | null> = input(null, {
     alias: 'aria-labelledby',

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en-GB" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="6671031624242704458" datatype="html">
+        <source>Scroll back to top</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/footer/footer.component.html</context>
+          <context context-type="linenumber">2,5</context>
+        </context-group>
+        <note priority="1" from="description">ARIA label for button that scrolls user back to the top of the page</note>
+        <note priority="1" from="meaning">back to top button ARIA label</note>
+      </trans-unit>
+      <trans-unit id="3727382852714285261" datatype="html">
+        <source> Back to top
+</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/footer/footer.component.html</context>
+          <context context-type="linenumber">8,11</context>
+        </context-group>
+        <note priority="1" from="description">Label for button that scrolls user back to the top of the page</note>
+      </trans-unit>
+      <trans-unit id="2532481454901584259" datatype="html">
+        <source> Thanks to <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;https://pokeapi.co/&quot;&gt;"/>PokeAPI<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>! </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/footer/footer.component.html</context>
+          <context context-type="linenumber">12,14</context>
+        </context-group>
+        <note priority="1" from="description">A brief message to thank other projects used in the development of this application</note>
+        <note priority="1" from="meaning">acknowledgements</note>
+      </trans-unit>
+      <trans-unit id="2122434820983882099" datatype="html">
+        <source> Something went wrong! </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/grid/grid.component.html</context>
+          <context context-type="linenumber">18,22</context>
+        </context-group>
+        <note priority="1" from="description">Generic message to display if the grid data does not load correctly</note>
+      </trans-unit>
+      <trans-unit id="6648719191476980225" datatype="html">
+        <source>Retry to load grid data</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/grid/grid.component.html</context>
+          <context context-type="linenumber">21,24</context>
+        </context-group>
+        <note priority="1" from="description">ARIA label for button that triggers another attempt to load the data</note>
+        <note priority="1" from="meaning">ARIA label for retry button</note>
+      </trans-unit>
+      <trans-unit id="5444706612215372689" datatype="html">
+        <source> Retry? </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/grid/grid.component.html</context>
+          <context context-type="linenumber">26,30</context>
+        </context-group>
+        <note priority="1" from="description">Label for button that triggers another attempt to load the data</note>
+      </trans-unit>
+      <trans-unit id="7170370008231615246" datatype="html">
+        <source> Skip to content </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/nav/nav.component.html</context>
+          <context context-type="linenumber">8,11</context>
+        </context-group>
+        <note priority="1" from="description">Label for a link that navigates the user directly to the main content</note>
+      </trans-unit>
+      <trans-unit id="6246291581133691273" datatype="html">
+        <source>Light Mode?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/nav/nav.component.html</context>
+          <context context-type="linenumber">16,18</context>
+        </context-group>
+        <note priority="1" from="description">Label for a switch that changes the application theme to light mode</note>
+      </trans-unit>
+      <trans-unit id="2806997602329359493" datatype="html">
+        <source>Dark Mode?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/nav/nav.component.html</context>
+          <context context-type="linenumber">18,22</context>
+        </context-group>
+        <note priority="1" from="description">Label for a switch that changes the application theme to dark mode</note>
+      </trans-unit>
+      <trans-unit id="7619560701830330401" datatype="html">
+        <source>Loading</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/spinner/spinner.component.html</context>
+          <context context-type="linenumber">2,4</context>
+        </context-group>
+        <note priority="1" from="description">ARIA label for loading spinner</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

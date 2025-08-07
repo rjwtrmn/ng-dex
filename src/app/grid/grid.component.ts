@@ -21,6 +21,9 @@ import { SpinnerComponent } from '../spinner/spinner.component';
   styleUrl: './grid.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
+  host: {
+    '[attr.aria-busy]': 'loading()',
+  },
 })
 export class GridComponent {
   private static _FADE_OUT_ANIMATION_DURATION = 300;

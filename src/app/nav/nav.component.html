@@ -1,18 +1,22 @@
 <div class="dex-nav__content">
   <nav class="dex-nav__content__nav">
-    <a class="dex-nav__content__nav__skip" href="#content">Skip to content</a>
+    <a
+      i18n="Label for a link that navigates the user directly to the main content"
+      class="dex-nav__content__nav__skip"
+      href="#content"
+    >
+      Skip to content
+    </a>
     <a href="/">
       <img ngSrc="assets/ng-dex-logo-small.png" alt="NgDex home" height="28" width="56" [priority]="true">
     </a>
   </nav>
-  <label class="dex-nav__content__switch" for="nav-dark-mode-toggle" id="nav-dark-mode-toggle-label">
-    <span>
-      @if (isDarkModeOn()) {
-        Light Mode?
-      } @else {
-        Dark Mode?
-      }
-    </span>
+  <label class="dex-nav__content__switch" for="nav-dark-mode-toggle-input" id="nav-dark-mode-toggle-label">
+    @if (isDarkModeOn()) {
+      <span i18n="Label for a switch that changes the application theme to light mode">Light Mode?</span>
+    } @else {
+      <span i18n="Label for a switch that changes the application theme to dark mode">Dark Mode?</span>
+    }
     <dex-switch
       id="nav-dark-mode-toggle"
       aria-labelledby="nav-dark-mode-toggle-label"

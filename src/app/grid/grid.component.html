@@ -14,8 +14,17 @@
 @if (loading()) {
   <dex-spinner class="dex-grid__spinner" [class.dex-grid__spinner--hiding]="hidingSpinner()"></dex-spinner>
 } @else if (error()) {
-  <span>Something went wrong!</span>
-  <button (click)="loadNextPage()">Retry?</button>
+  <p i18n="Generic message to display if the grid data does not load correctly">
+    Something went wrong!
+  </p>
+  <button
+    aria-label="Retry to load grid data"
+    (click)="loadNextPage()"
+    i18n="Label for button that triggers another attempt to load the data"
+    i18n-aria-label="ARIA label for retry button|ARIA label for button that triggers another attempt to load the data"
+  >
+    Retry?
+  </button>
 } @else {
   <span
     class="dex-grid__intersection-checker"
