@@ -23,7 +23,7 @@ export class TypeDirective {
     effect(() => {
       renderer.addClass(
         hostElement.nativeElement,
-        `dex-type--${getTypeLabel(this.dexType())}`
+        `dex-type_${getTypeLabel(this.dexType())}`
       );
     });
   }

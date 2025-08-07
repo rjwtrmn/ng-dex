@@ -8,9 +8,8 @@ describe('GridItemComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [GridItemComponent]
-    })
-    .compileComponents();
+      imports: [GridItemComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(GridItemComponent);
     component = fixture.componentInstance;

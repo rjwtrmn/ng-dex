@@ -26,7 +26,7 @@ export class NavComponent {
 
   isDarkModeOn = this._colourSchemeService.isDarkModeOn;
 
-  @HostBinding('class.dex-nav--sticky')
+  @HostBinding('class.dex-nav_sticky')
   stickyClass = false;
 
   constructor() {

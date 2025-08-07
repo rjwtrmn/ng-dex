@@ -6,8 +6,8 @@
   justify-content: center;
   transition: background-color var(--dex-transition-animation);
 
-  &.dex-nav--sticky {
-    animation: slide-down .15s forwards;
+  &.dex-nav_sticky {
+    animation: slide-down 0.15s forwards;
     left: 0;
     position: fixed;
     right: 0;
@@ -18,8 +18,8 @@
 
   > * {
     flex-grow: 1;
-    max-width: var(--dex-max-content-width);
     margin-inline: var(--dex-content-inline-margin);
+    max-width: var(--dex-max-content-width);
   }
 }
 
@@ -47,6 +47,11 @@
 }
 
 @keyframes slide-down {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(0%); }
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(0%);
+  }
 }

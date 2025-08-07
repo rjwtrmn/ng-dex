@@ -8,9 +8,8 @@ describe('GridPageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [GridPageComponent]
-    })
-    .compileComponents();
+      imports: [GridPageComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(GridPageComponent);
     component = fixture.componentInstance;

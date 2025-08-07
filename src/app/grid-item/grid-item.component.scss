@@ -1,4 +1,4 @@
-@use "sass:map";
+@use 'sass:map';
 @use '../../style-tokens' as tokens;
 
 :host {
@@ -14,9 +14,18 @@
   &.dex-grid-item {
     --dex-grid-item-focus-colour: var(--dex-text-colour);
     --dex-grid-item-background-colour: (255, 255, 255);
-    --dex-grid-item-background-colour-seventy-five: rgba(var(--dex-grid-item-background-colour), 0.75);
-    --dex-grid-item-background-colour-fifty: rgba(var(--dex-grid-item-background-colour), 0.5);
-    --dex-grid-item-background-colour-twenty: rgba(var(--dex-grid-item-background-colour), 0.25);
+    --dex-grid-item-background-colour-seventy-five: rgb(
+      var(--dex-grid-item-background-colour),
+      0.75
+    );
+    --dex-grid-item-background-colour-fifty: rgb(
+      var(--dex-grid-item-background-colour),
+      0.5
+    );
+    --dex-grid-item-background-colour-twenty: rgb(
+      var(--dex-grid-item-background-colour),
+      0.25
+    );
 
     &::before {
       aspect-ratio: 1;
@@ -29,23 +38,19 @@
         var(--dex-grid-item-background-colour-twenty) 50%,
         var(--dex-grid-item-background-colour-twenty) 100%
       );
-
       border-radius: 50%;
       content: '';
       height: 100%;
-      opacity: 50%;
+      opacity: 0.5;
       position: absolute;
       z-index: -1;
     }
 
-    @each $name in map.keys(tokens.$pokemon-colours-rgb) {
-      &--colour-#{$name} {
-        --dex-grid-item-background-colour: var(--dex-pokemon-colour-rgb--#{$name})
-      }
-    }
-
-    &:focus-within, &:hover {
+    &:focus-within,
+    &:hover {
       &::before {
+        animation: fade-in 0.1s;
+        animation-timing-function: ease-in;
         background: radial-gradient(
           circle at center,
           var(--dex-grid-item-background-colour-seventy-five),
@@ -53,8 +58,6 @@
           var(--dex-grid-item-background-colour-fifty) 60%,
           var(--dex-grid-item-background-colour-fifty) 100%
         );
-        animation: fade-in .1s;
-        animation-timing-function: ease-in;
       }
 
       .dex-grid-item__img {
@@ -64,6 +67,14 @@
 
     &:focus-within::before {
       outline: var(--dex-grid-item-focus-colour) thick dotted;
+    }
+
+    @each $name in map.keys(tokens.$pokemon-colours-rgb) {
+      &_colour-#{$name} {
+        --dex-grid-item-background-colour: var(
+          --dex-pokemon-colour-rgb-#{$name}
+        );
+      }
     }
   }
 }
@@ -77,12 +88,9 @@
   text-decoration: none;
 
   &::after {
-    bottom: 0;
     content: '';
-    left: 0;
+    inset: 0;
     position: absolute;
-    right: 0;
-    top: 0;
     z-index: 1;
   }
 }
@@ -90,55 +98,59 @@
 @keyframes fade-in {
   0% {
     background-image: radial-gradient(
-        circle at center,
-        var(--dex-grid-item-background-colour-seventy-five),
-        var(--dex-grid-item-background-colour-seventy-five) 40%,
-        var(--dex-grid-item-background-colour-fifty) 40%,
-        var(--dex-grid-item-background-colour-fifty) 50%,
-        var(--dex-grid-item-background-colour-twenty) 50%,
-        var(--dex-grid-item-background-colour-twenty) 100%
+      circle at center,
+      var(--dex-grid-item-background-colour-seventy-five),
+      var(--dex-grid-item-background-colour-seventy-five) 40%,
+      var(--dex-grid-item-background-colour-fifty) 40%,
+      var(--dex-grid-item-background-colour-fifty) 50%,
+      var(--dex-grid-item-background-colour-twenty) 50%,
+      var(--dex-grid-item-background-colour-twenty) 100%
     );
   }
+
   25% {
     background-image: radial-gradient(
-        circle at center,
-        var(--dex-grid-item-background-colour-seventy-five),
-        var(--dex-grid-item-background-colour-seventy-five) 45%,
-        var(--dex-grid-item-background-colour-fifty) 45%,
-        var(--dex-grid-item-background-colour-fifty) 55%,
-        var(--dex-grid-item-background-colour-twenty) 55%,
-        var(--dex-grid-item-background-colour-twenty) 100%
+      circle at center,
+      var(--dex-grid-item-background-colour-seventy-five),
+      var(--dex-grid-item-background-colour-seventy-five) 45%,
+      var(--dex-grid-item-background-colour-fifty) 45%,
+      var(--dex-grid-item-background-colour-fifty) 55%,
+      var(--dex-grid-item-background-colour-twenty) 55%,
+      var(--dex-grid-item-background-colour-twenty) 100%
     );
   }
+
   50% {
     background-image: radial-gradient(
-        circle at center,
-        var(--dex-grid-item-background-colour-seventy-five),
-        var(--dex-grid-item-background-colour-seventy-five) 50%,
-        var(--dex-grid-item-background-colour-fifty) 50%,
-        var(--dex-grid-item-background-colour-fifty) 60%,
-        var(--dex-grid-item-background-colour-twenty) 60%,
-        var(--dex-grid-item-background-colour-twenty) 100%
+      circle at center,
+      var(--dex-grid-item-background-colour-seventy-five),
+      var(--dex-grid-item-background-colour-seventy-five) 50%,
+      var(--dex-grid-item-background-colour-fifty) 50%,
+      var(--dex-grid-item-background-colour-fifty) 60%,
+      var(--dex-grid-item-background-colour-twenty) 60%,
+      var(--dex-grid-item-background-colour-twenty) 100%
     );
   }
+
   75% {
     background-image: radial-gradient(
-        circle at center,
-        var(--dex-grid-item-background-colour-seventy-five),
-        var(--dex-grid-item-background-colour-seventy-five) 55%,
-        var(--dex-grid-item-background-colour-fifty) 55%,
-        var(--dex-grid-item-background-colour-fifty) 65%,
-        var(--dex-grid-item-background-colour-twenty) 65%,
-        var(--dex-grid-item-background-colour-twenty) 100%
+      circle at center,
+      var(--dex-grid-item-background-colour-seventy-five),
+      var(--dex-grid-item-background-colour-seventy-five) 55%,
+      var(--dex-grid-item-background-colour-fifty) 55%,
+      var(--dex-grid-item-background-colour-fifty) 65%,
+      var(--dex-grid-item-background-colour-twenty) 65%,
+      var(--dex-grid-item-background-colour-twenty) 100%
     );
   }
+
   100% {
     background-image: radial-gradient(
-        circle at center,
-        var(--dex-grid-item-background-colour-seventy-five),
-        var(--dex-grid-item-background-colour-seventy-five) 60%,
-        var(--dex-grid-item-background-colour-fifty) 60%,
-        var(--dex-grid-item-background-colour-fifty) 100%
+      circle at center,
+      var(--dex-grid-item-background-colour-seventy-five),
+      var(--dex-grid-item-background-colour-seventy-five) 60%,
+      var(--dex-grid-item-background-colour-fifty) 60%,
+      var(--dex-grid-item-background-colour-fifty) 100%
     );
   }
 }

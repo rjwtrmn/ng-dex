@@ -38,12 +38,12 @@
   transition: opacity var(--dex-transition-animation);
   width: 100%;
 
-  @starting-style {
-    opacity: 0;
-  }
-
   &--hiding {
     opacity: 0;
     transition: opacity var(--dex-transition-animation);
+  }
+
+  @starting-style {
+    opacity: 0;
   }
 }

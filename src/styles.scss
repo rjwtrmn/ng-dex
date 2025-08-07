@@ -4,46 +4,63 @@
 /* You can add global styles to this file, and also import other style files */
 
 :root {
+  --dex-primary: var(--dex-colour-vermillion-5);
+  --dex-secondary: var(--dex-colour-saffron-5);
+  --dex-tertiary: var(--dex-colour-veridian-5);
+  --dex-background-colour: light-dark(
+    var(--dex-colour-lavender-1),
+    var(--dex-colour-pewter-9)
+  );
+  --dex-text-colour: light-dark(
+    var(--dex-colour-lavender-9),
+    var(--dex-colour-lavender-1)
+  );
+  --dex-border-colour: light-dark(
+    var(--dex-colour-lavender-7),
+    var(--dex-colour-lavender-1)
+  );
+  --dex-positive-colour: var(--dex-colour-celadon-6);
+  --dex-negative-colour: var(--dex-colour-vermillion-5);
+  --dex-footer-colour: light-dark(
+    var(--dex-colour-lavender-5),
+    var(--dex-colour-lavender-9)
+  );
+  --dex-nav-colour: light-dark(
+    var(--dex-colour-vermillion-1),
+    var(--dex-colour-lavender-9)
+  );
+  --dex-transition-animation: 0.3s ease-in;
+
+  color-scheme: light dark;
+
   @each $name, $value in tokens.$type-colours {
-    --dex-type-colour--#{$name}: #{$value};
+    --dex-type-colour-#{$name}: #{$value};
   }
 
   @each $name, $value in tokens.$pokemon-colours {
-    --dex-pokemon-colour--#{$name}: #{$value};
+    --dex-pokemon-colour-#{$name}: #{$value};
   }
 
   @each $name, $value in tokens.$pokemon-colours-rgb {
-    --dex-pokemon-colour-rgb--#{$name}: #{$value};
+    --dex-pokemon-colour-rgb-#{$name}: #{$value};
   }
 
   @each $name, $value in tokens.$colours {
-    --dex-colour--#{$name}: #{$value};
+    --dex-colour-#{$name}: #{$value};
   }
-
-  --dex-primary: var(--dex-colour--vermillion-5);
-  --dex-secondary: var(--dex-colour--saffron-5);
-  --dex-tertiary: var(--dex-colour--veridian-5);
-
-  --dex-background-colour: light-dark(var(--dex-colour--lavender-1), var(--dex-colour--pewter-9));
-  --dex-text-colour: light-dark(var(--dex-colour--lavender-9), var(--dex-colour--lavender-1));
-  --dex-border-colour: light-dark(var(--dex-colour--lavender-7), var(--dex-colour--lavender-1));
-
-  --dex-positive-colour: var(--dex-colour--celadon-6);
-  --dex-negative-colour: var(--dex-colour--vermillion-5);
-
-  --dex-footer-colour: light-dark(var(--dex-colour--lavender-5), var(--dex-colour--lavender-9));
-  --dex-nav-colour: light-dark(var(--dex-colour--vermillion-1), var(--dex-colour--lavender-9));
-
-  --dex-transition-animation: .3s ease-in;
-
-  color-scheme: light dark;
 }
 
-html, body { height: 100%; }
+html,
+body {
+  height: 100%;
+}
+
 body {
   background-color: var(--dex-background-colour);
   color: var(--dex-text-colour);
-  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
   margin: 0;
-  transition: background-color var(--dex-transition-animation), color var(--dex-transition-animation);
+  transition:
+    background-color var(--dex-transition-animation),
+    color var(--dex-transition-animation);
 }

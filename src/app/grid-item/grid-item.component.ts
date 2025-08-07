@@ -37,6 +37,6 @@ export class GridItemComponent {
 
   @HostBinding('class')
   get class() {
-    return `dex-grid-item dex-grid-item--colour-${getColourLabel(this.colour())}`;
+    return `dex-grid-item dex-grid-item_colour-${getColourLabel(this.colour())}`;
   }
 }

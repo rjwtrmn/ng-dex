@@ -1,9 +1,9 @@
 :host {
   --dex-spinner-dimensions: 80px;
   --dex-spinner-border-width: 6px;
-  --dex-spinner-border-colour: var(--dex-colour--lavender-9);
-  --dex-spinner-bottom-colour: var(--dex-colour--lavender-1);
-  --dex-spinner-top-colour: var(--dex-colour--vermillion-5);
+  --dex-spinner-border-colour: var(--dex-colour-lavender-9);
+  --dex-spinner-bottom-colour: var(--dex-colour-lavender-1);
+  --dex-spinner-top-colour: var(--dex-colour-vermillion-5);
 
   align-items: center;
   display: inline-flex;
@@ -14,7 +14,11 @@
 
 .dex-spinner__spinner {
   animation: spin 1.5s linear infinite;
-  background: linear-gradient(to bottom, var(--dex-spinner-top-colour) 50%, var(--dex-spinner-bottom-colour) 50%);
+  background: linear-gradient(
+    to bottom,
+    var(--dex-spinner-top-colour) 50%,
+    var(--dex-spinner-bottom-colour) 50%
+  );
   border: var(--dex-spinner-border-width) solid var(--dex-spinner-border-colour);
   border-radius: 50%;
   box-sizing: content-box;
@@ -28,21 +32,25 @@
     height: var(--dex-spinner-border-width);
     position: absolute;
     top: calc(var(--dex-spinner-dimensions) / 2);
-    transform: translatey(-50%);
+    transform: translateY(-50%);
     width: var(--dex-spinner-dimensions);
   }
 
   &::after {
     background: var(--dex-spinner-bottom-colour);
     border-radius: 50%;
-    box-shadow: inset 0 0 0 3px var(--dex-spinner-border-colour), inset 0 0 0 5px var(--dex-spinner-bottom-colour), inset 0 0 0 var(--dex-spinner-border-width) var(--dex-spinner-border-colour);
+    box-shadow:
+      inset 0 0 0 3px var(--dex-spinner-border-colour),
+      inset 0 0 0 5px var(--dex-spinner-bottom-colour),
+      inset 0 0 0 var(--dex-spinner-border-width)
+        var(--dex-spinner-border-colour);
     content: '';
-    height: calc(var(--dex-spinner-dimensions) * .4);
+    height: calc(var(--dex-spinner-dimensions) * 0.4);
     left: calc(var(--dex-spinner-dimensions) / 2);
     position: absolute;
     top: calc(var(--dex-spinner-dimensions) / 2);
     transform: translate(-50%, -50%);
-    width: calc(var(--dex-spinner-dimensions) * .4);
+    width: calc(var(--dex-spinner-dimensions) * 0.4);
   }
 }
 
@@ -51,6 +59,7 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
