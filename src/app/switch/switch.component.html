@@ -10,11 +10,13 @@
    [attr.aria-owns]="ariaOwns()"
    [attr.name]="name()"
    [attr.value]="value()"
+   [attr.checked]="value()"
    [checked]="value()"
    [disabled]="disabled()"
    [id]="id() ? `${id()}-input` : ''"
    [required]="required()"
    [tabIndex]="disabled() ? -1 : tabIndex"
+   role="switch"
    (blur)="onTouched?.()"
    (change)="onInputChange($event)"
 />

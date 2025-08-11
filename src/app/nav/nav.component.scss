@@ -41,8 +41,15 @@
 
   &__switch {
     align-items: center;
+    cursor: pointer;
     display: inline-flex;
     gap: 10px;
+  }
+
+  &__nav__logo {
+    align-items: center;
+    display: inline-flex;
+    height: 44px;
   }
 }
 

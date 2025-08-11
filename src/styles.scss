@@ -1,3 +1,4 @@
+@use 'sass:map';
 @use 'resets';
 @use 'style-tokens' as tokens;
 
@@ -11,9 +12,11 @@
     var(--dex-colour-lavender-1),
     var(--dex-colour-pewter-9)
   );
+  --dex-text-colour-light: var(--dex-colour-lavender-1);
+  --dex-text-colour-dark: var(--dex-colour-lavender-9);
   --dex-text-colour: light-dark(
-    var(--dex-colour-lavender-9),
-    var(--dex-colour-lavender-1)
+    var(--dex-text-colour-dark),
+    var(--dex-text-colour-light)
   );
   --mat-icon-color: var(--dex-text-colour);
   --dex-border-colour: light-dark(
@@ -31,19 +34,19 @@
     var(--dex-colour-lavender-9)
   );
   --dex-transition-animation: 0.3s ease-in;
+  --dex-transition-animation-snappy: 0.1s ease-in;
 
   color-scheme: light dark;
 
   @each $name, $value in tokens.$type-colours {
-    --dex-type-colour-#{$name}: #{$value};
+    --dex-type-colour-#{$name}: #{map.get($value, hex)};
+    --dex-type-colour-rgb-#{$name}: #{map.get($value, rgb)};
+    --dex-type-colour-text-#{$name}: #{map.get($value, text)};
   }
 
   @each $name, $value in tokens.$pokemon-colours {
-    --dex-pokemon-colour-#{$name}: #{$value};
-  }
-
-  @each $name, $value in tokens.$pokemon-colours-rgb {
-    --dex-pokemon-colour-rgb-#{$name}: #{$value};
+    --dex-pokemon-colour-#{$name}: #{map.get($value, hex)};
+    --dex-pokemon-colour-rgb-#{$name}: #{map.get($value, rgb)};
   }
 
   @each $name, $value in tokens.$colours {
@@ -64,4 +67,8 @@ body {
   transition:
     background-color var(--dex-transition-animation),
     color var(--dex-transition-animation);
+}
+
+p {
+  line-height: 1.5;
 }

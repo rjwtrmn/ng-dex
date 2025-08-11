@@ -32,9 +32,7 @@
     font-size: var(--dex-footer-back-to-top-icon-size);
     height: var(--dex-footer-back-to-top-icon-size);
     opacity: 0.5;
-    transition:
-      color var(--dex-transition-animation),
-      opacity var(--dex-transition-animation);
+    transition: opacity var(--dex-transition-animation-snappy);
     width: var(--dex-footer-back-to-top-icon-size);
   }
 

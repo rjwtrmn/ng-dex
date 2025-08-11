@@ -1,19 +1,37 @@
 :host {
-  --dex-favourite-indicator-icon-size: 30px;
+  --dex-favourite-indicator-icon-size: 32px;
+  --dex-favourite-indicator-button-size: 44px;
 
-  display: inline-flex;
-}
-
-.dex-favourite-indicator__button {
-  background: none;
-  border: none;
-  cursor: pointer;
   display: inline-flex;
 }
 
 .dex-favourite-indicator__icon {
   font-size: var(--dex-favourite-indicator-icon-size);
   height: var(--dex-favourite-indicator-icon-size);
-  transition: color var(--dex-transition-animation);
+  transition:
+    color var(--dex-transition-animation),
+    scale var(--dex-transition-animation-snappy);
   width: var(--dex-favourite-indicator-icon-size);
+}
+
+.dex-favourite-indicator__button {
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  height: var(--dex-favourite-indicator-button-size);
+  justify-content: center;
+  opacity: 0.5;
+  transition: opacity var(--dex-transition-animation-snappy);
+  width: var(--dex-favourite-indicator-button-size);
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+
+    & .dex-favourite-indicator__icon {
+      scale: 1.1;
+    }
+  }
 }
