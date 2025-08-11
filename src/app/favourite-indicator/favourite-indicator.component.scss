@@ -1,0 +1,19 @@
+:host {
+  --dex-favourite-indicator-icon-size: 30px;
+
+  display: inline-flex;
+}
+
+.dex-favourite-indicator__button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+}
+
+.dex-favourite-indicator__icon {
+  font-size: var(--dex-favourite-indicator-icon-size);
+  height: var(--dex-favourite-indicator-icon-size);
+  transition: color var(--dex-transition-animation);
+  width: var(--dex-favourite-indicator-icon-size);
+}

@@ -1,0 +1,15 @@
+<ng-template #iconEl>
+  <mat-icon class="dex-caught-indicator__icon" [fontIcon]="icon!()"></mat-icon>
+</ng-template>
+
+@if (isInteractive()) {
+  <button
+    class="dex-caught-indicator__button"
+    [attr.aria-label]="ariaLabel!()"
+    (click)="onIsCaughtChange()"
+  >
+    <ng-container *ngTemplateOutlet="iconEl"></ng-container>
+  </button>
+} @else {
+  <ng-container *ngTemplateOutlet="iconEl"></ng-container>
+}

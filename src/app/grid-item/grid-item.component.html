@@ -2,5 +2,30 @@
 <a class="dex-grid-item__link" [routerLink]="`/pokemon-detail/${speciesId()}`">
   <span>{{ name() | titlecase }}</span>
 </a>
-<img class="dex-grid-item__img" ngSrc="{{imgUrl()}}" alt="{{name()}}" width="150" height="150" [priority]="priorityImageLoad()">
-<dex-types [typeSlot1]="typeSlot1()" [typeSlot2]="typeSlot2()"></dex-types>
+<img
+  alt="{{name()}}"
+  class="dex-grid-item__img"
+  height="150"
+  ngSrc="{{imgUrl()}}"
+  [priority]="priorityImageLoad()"
+  width="150">
+<dex-types
+  class="dex-grid-item__types"
+  [typeSlot1]="typeSlot1()"
+  [typeSlot2]="typeSlot2()">
+</dex-types>
+<div class="dex-grid-item__icons">
+  <dex-caught-indicator
+    class="dex-grid-item__icons__caught"
+    [isInteractive]="true"
+    [itemId]="speciesId()"
+    [name]="name()"
+  ></dex-caught-indicator>
+  <dex-favourite-indicator
+    class="dex-grid-item__icons__fav"
+    [isInteractive]="true"
+    [itemId]="speciesId()"
+    [name]="name()"
+  ></dex-favourite-indicator>
+</div>
+

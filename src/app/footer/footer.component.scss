@@ -17,10 +17,31 @@
 }
 
 .dex-footer__back-to-top-button {
-  bottom: 50px;
-  position: fixed;
+  --dex-footer-back-to-top-icon-size: 70px;
 
-  @media (width >= 1280px) {
-    right: 0;
+  background: none;
+  border: none;
+  bottom: 20px;
+  cursor: pointer;
+  margin: 0;
+  position: fixed;
+  right: 20px;
+  z-index: 3;
+
+  &__icon {
+    font-size: var(--dex-footer-back-to-top-icon-size);
+    height: var(--dex-footer-back-to-top-icon-size);
+    opacity: 0.5;
+    transition:
+      color var(--dex-transition-animation),
+      opacity var(--dex-transition-animation);
+    width: var(--dex-footer-back-to-top-icon-size);
+  }
+
+  &:hover,
+  &:focus-visible {
+    .dex-footer__back-to-top-button__icon {
+      opacity: 1;
+    }
   }
 }

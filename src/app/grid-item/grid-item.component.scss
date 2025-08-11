@@ -3,28 +3,30 @@
 
 :host {
   align-items: center;
-  cursor: pointer;
+  aspect-ratio: 1;
   display: inline-flex;
   flex-direction: column;
   gap: 5px;
   justify-content: center;
   padding: 10px;
   position: relative;
+  width: 250px;
+  z-index: 0;
 
   &.dex-grid-item {
     --dex-grid-item-focus-colour: var(--dex-text-colour);
     --dex-grid-item-background-colour: (255, 255, 255);
     --dex-grid-item-background-colour-seventy-five: rgb(
       var(--dex-grid-item-background-colour),
-      0.75
+      0.4
     );
     --dex-grid-item-background-colour-fifty: rgb(
       var(--dex-grid-item-background-colour),
-      0.5
+      0.2
     );
     --dex-grid-item-background-colour-twenty: rgb(
       var(--dex-grid-item-background-colour),
-      0.25
+      0.1
     );
 
     &::before {
@@ -41,8 +43,8 @@
       border-radius: 50%;
       content: '';
       height: 100%;
-      opacity: 0.5;
       position: absolute;
+      width: 100%;
       z-index: -1;
     }
 
@@ -65,10 +67,6 @@
       }
     }
 
-    &:focus-within::before {
-      outline: var(--dex-grid-item-focus-colour) thick dotted;
-    }
-
     @each $name in map.keys(tokens.$pokemon-colours-rgb) {
       &_colour-#{$name} {
         --dex-grid-item-background-colour: var(
@@ -88,11 +86,34 @@
   text-decoration: none;
 
   &::after {
+    aspect-ratio: 1;
+    border-radius: 50%;
     content: '';
+    cursor: pointer;
     inset: 0;
+    opacity: 0.5;
     position: absolute;
     z-index: 1;
   }
+
+  &:focus-within::after {
+    outline: auto;
+  }
+}
+
+.dex-grid-item__icons {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  inset-block-start: 5px;
+  inset-inline-end: 5px;
+  opacity: 0.7;
+  position: absolute;
+  z-index: 2;
+}
+
+.dex-grid-item__types {
+  z-index: 2;
 }
 
 @keyframes fade-in {

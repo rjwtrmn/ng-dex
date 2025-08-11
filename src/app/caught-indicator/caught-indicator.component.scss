@@ -1,0 +1,19 @@
+:host {
+  --dex-caught-indicator-icon-size: 30px;
+
+  display: inline-flex;
+}
+
+.dex-caught-indicator__button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+}
+
+.dex-caught-indicator__icon {
+  font-size: var(--dex-caught-indicator-icon-size);
+  height: var(--dex-caught-indicator-icon-size);
+  transition: color var(--dex-transition-animation);
+  width: var(--dex-caught-indicator-icon-size);
+}

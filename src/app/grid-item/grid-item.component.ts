@@ -7,7 +7,9 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { CaughtIndicatorComponent } from '../caught-indicator/caught-indicator.component';
 import { DexNumberPipe } from '../dex-number.pipe';
+import { FavouriteIndicatorComponent } from '../favourite-indicator/favourite-indicator.component';
 import { Colour, getColourLabel } from '../model/colour.const';
 import { Type } from '../model/type.const';
 import { TypesComponent } from '../types/types.component';
@@ -24,6 +26,8 @@ import { TypesComponent } from '../types/types.component';
     TitleCasePipe,
     NgOptimizedImage,
     RouterLink,
+    FavouriteIndicatorComponent,
+    CaughtIndicatorComponent,
   ],
 })
 export class GridItemComponent {

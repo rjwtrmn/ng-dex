@@ -32,7 +32,7 @@ export interface GridDataEntry {
   providedIn: 'root',
 })
 export class GridService {
-  static PAGE_SIZE = 50;
+  static PAGE_SIZE = 100;
   private apollo: Apollo;
   private _nextPage = 1;
   private _totalPages: number | null = null;
@@ -114,10 +114,10 @@ export class GridService {
         next: result => {
           this._loading.set(false);
           if (result.data) {
-            this._pages.set({
-              ...this._pages(),
+            this._pages.update(pages => ({
+              ...pages,
               [page]: result.data.pokemonspecies,
-            });
+            }));
             this._nextPage = Math.max(this._nextPage + 1, page + 1);
             this._totalPages = Math.ceil(
               result.data.pokemonspecies_aggregate.aggregate.count /
